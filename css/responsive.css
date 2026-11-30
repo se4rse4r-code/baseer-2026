@@ -1,0 +1,41 @@
+@media(max-width:560px){
+    :root{
+        font-size:17px
+    }
+    .container{
+        width:min(100% - 20px,900px);
+        margin:14px auto
+    }
+    .panel,.welcome{
+        padding:16px;
+        border-radius:16px
+    }
+    .service-grid{
+        grid-template-columns:1fr;gap:11px
+    }
+    .service-card{
+        min-height:105px;padding:14px
+    }
+    .button-row{
+        display:grid;
+        grid-template-columns:1fr
+    }
+    .button-row button{
+        width:100%
+    }
+    .topbar{
+        padding:14px
+    }
+    .camera{
+        min-height:180px;
+        max-height:55vh
+    }
+}
+@media(min-width:800px){
+    .service-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr))
+    }
+}
+@media(orientation:landscape) and (max-height:500px){
+    .camera{max-height:55vh}
+}
