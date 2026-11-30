@@ -1,14 +1,16 @@
 {
   "version": 2,
   "builds": [
-    { "src": "server/server.js", "use": "@vercel/node" },
-    { "src": "index.html", "use": "@vercel/static" },
-    { "src": "css/*", "use": "@vercel/static" },
-    { "src": "js/*", "use": "@vercel/static" }
+    { "src": "Baseer/server/server.js", "use": "@vercel/node" },
+    { "src": "Baseer/index.html", "use": "@vercel/static" },
+    { "src": "Baseer/css/*", "use": "@vercel/static" },
+    { "src": "Baseer/js/*", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "server/server.js" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "/api/(.*)", "dest": "Baseer/server/server.js" },
+    { "src": "/css/(.*)", "dest": "/Baseer/css/$1" },
+    { "src": "/js/(.*)", "dest": "/Baseer/js/$1" },
+    { "src": "/(.*)", "dest": "/Baseer/index.html" }
   ]
 }
+
