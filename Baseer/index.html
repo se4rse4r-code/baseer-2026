@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="بصير - مساعد بصري لدعم المكفوفين وضعاف البصر">
+  <title>بصير | Baseer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل للمحتوى الرئيسي</a>
+  
+  <header class="topbar">
+    <div>
+      <h1>بصير</h1>
+      <p>مساعدك الذكي</p>
+    </div>
+    <button id="helpButton" class="secondary-button" type="button">مساعدة</button>
+    <button id="toggleSpeech" type="button" class="secondary-button" aria-pressed="true">
+      🔊 نطق التطبيق
+    </button>
+  </header>
+
+  <main id="main" class="container">
+    <!-- زرار الأوامر الصوتية الموحد في كل الشاشات -->
+    <div class="panel" style="margin-bottom: 12px;">
+      <button id="globalVoiceBtn" type="button" style="width: 100%; min-height: 80px; font-size: 1.3rem;">
+        🎙️ اضغط وقول طلبك (احسب فلوسي / خلصت / السعر)
+      </button>
+    </div>
+
+    <!-- 1. الشاشة الرئيسية -->
+    <section id="homeView" class="view active" aria-labelledby="welcomeTitle">
+      <div class="welcome panel">
+        <h2 id="welcomeTitle">أهلًا بك في بصير</h2>
+        <p>اختار الخدمة اللي محتاجها باللمس أو بالصوت.</p>
+      </div>
+      <div class="service-grid">
+        <button class="service-card" data-view="moneyView" type="button">
+          <span aria-hidden="true">💵</span>
+          <strong>احسب فلوسي</strong>
+          <small>عدّ الأوراق وحساب الباقي</small>
+        </button>
+        <button class="service-card" data-view="findView" type="button">
+          <span aria-hidden="true">🔎</span>
+          <strong>دور على فلوسي</strong>
+          <small>ابحث عن ورقة نقدية حولك</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="moneyView" class="view panel" aria-labelledby="moneyTitle" hidden>
+      <button class="back-button" data-home type="button">رجوع للرئيسية</button>
+      <h2 id="moneyTitle">احسب فلوسي</h2>
+      <p>اعرض كل ورقة لوحدها قدام الكاميرا. لما تسمع الصفارة والقيمة، أبعدها واعرض اللي بعدها.</p>
+      
+      <video id="cameraVideo" class="camera" autoplay playsinline muted aria-hidden="true"></video>
+      <canvas id="captureCanvas" hidden></canvas>
+
+      <div class="result-card" aria-live="polite">
+        <p>آخر ورقة: <strong id="lastNote">لم يتم الفحص بعد</strong></p>
+        <p>إجمالي فلوسك: <strong id="moneyTotal">0 جنيه</strong></p>
+        <p>عدد الأوراق: <strong id="noteCount">0</strong></p>
+      </div>
+
+      <div class="button-row">
+        <button id="finishMoney" type="button">✅ خلصت عدّ الفلوس</button>
+        <button id="undoMoney" class="secondary-button" type="button">↩️ امسح آخر ورقة</button>
+      </div>
+      <div class="button-row">
+        <button id="scanMoney" class="secondary-button" type="button">افحص يدوياً</button>
+        <button id="toggleCameraBtn" class="secondary-button" type="button">إيقاف الكاميرا</button>
+        <button id="resetMoney" class="secondary-button" type="button">تصفير الكل</button>
+      </div>
+    </section>
+
+    <section id="checkoutView" class="view panel" aria-labelledby="checkoutTitle" hidden>
+      <button class="back-button" data-home type="button">رجوع للرئيسية</button>
+      <h2 id="checkoutTitle">حساب المشتريات والباقي</h2>
+      
+      <div class="result-card">
+        <p>إجمالي الفلوس اللي معاك: <strong id="checkoutTotal">0 جنيه</strong></p>
+      </div>
+
+      <p id="checkoutPrompt">عايز تشتري حاجات بكام؟ اضغط الزرار الكبير فوق وقول السعر.</p>
+      <p id="heardPrice" class="result-card" role="status" aria-live="polite">لسه ما استقبلتش السعر.</p>
+
+      <details>
+        <summary>كتابة السعر يدوياً (بديل الميكروفون)</summary>
+        <label for="priceFallback">سعر المشتريات بالجنيه</label>
+        <input id="priceFallback" type="number" min="0" step="0.5" inputmode="decimal" placeholder="مثال: 35">
+        <button id="confirmPriceFallback" type="button">تأكيد السعر</button>
+      </details>
+
+      <div id="expectedChangeArea" hidden>
+        <h3>الباقي المتوقع</h3>
+        <p id="expectedChange" class="result-card" role="status" aria-live="polite"></p>
+        
+        <h3>مراجعة الباقي بالكاميرا</h3>
+        <p>اعرض أوراق الباقي واحدة تلو الأخرى، ولما تخلص اضغط «قارن الباقي» أو قول «قارن».</p>
+        
+        <video id="changeVideo" class="camera" autoplay playsinline muted aria-hidden="true"></video>
+        <canvas id="changeCanvas" hidden></canvas>
+
+        <div class="result-card">
+          <p>الباقي اللي اتشاف: <strong id="receivedTotal">0 جنيه</strong></p>
+          <p>عدد الأوراق: <strong id="receivedCount">0</strong></p>
+        </div>
+
+        <div class="button-row">
+          <button id="finishChangeCheck" type="button">⚖️ قارن الباقي</button>
+          <button id="undoReceived" class="secondary-button" type="button">↩️ امسح آخر ورقة</button>
+        </div>
+        <div class="button-row">
+          <button id="scanChange" class="secondary-button" type="button">افحص يدوياً</button>
+          <button id="toggleChangeCameraBtn" class="secondary-button" type="button">إيقاف الكاميرا</button>
+          <button id="resetReceived" class="secondary-button" type="button">تصفير الباقي</button>
+        </div>
+        <p id="changeCheckResult" class="result-card" role="status" aria-live="polite">اعرض أوراق الباقي الأول.</p>
+      </div>
+    </section>
+
+    <!-- 4. شاشة البحث عن الفلوس -->
+    <section id="findView" class="view panel" aria-labelledby="findTitle" hidden>
+      <button class="back-button" data-home type="button">رجوع للرئيسية</button>
+      <h2 id="findTitle">دور على فلوسي</h2>
+      <p>حرّك الكاميرا ببطء في المكان، وأول ما تسمع صفارة اثبت مكانك.</p>
+      <p class="warning">تنبيه: التطبيق يحدد مكان الورقة في الكاميرا فقط ولا يغني عن العصا البيضاء أو الحذر أثناء الحركة.</p>
+      
+      <video id="findVideo" class="camera" autoplay playsinline muted aria-hidden="true"></video>
+      <canvas id="findCanvas" hidden></canvas>
+
+      <p id="findResult" class="result-card" role="status" aria-live="polite">جاري البحث...</p>
+
+      <div class="button-row">
+        <button id="scanFind" type="button">ابحث الآن</button>
+        <button id="toggleFindCameraBtn" class="secondary-button" type="button">إيقاف الكاميرا</button>
+      </div>
+    </section>
+
+    <div id="appStatus" class="sr-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <footer>
+    <p> نموذج أولي يحتاج إلى اختبار عملي قبل الاعتماد عليه.</p>
+  </footer>
+
+  <script src="js/error-handler.js" defer></script>
+  <script src="js/accessibility.js" defer></script>
+  <script src="js/speech.js" defer></script>
+  <script src="js/camera.js" defer></script>
+  <script src="js/roboflow.js" defer></script>
+  <script src="js/tracking.js" defer></script>
+  <script src="js/money.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

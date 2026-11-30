@@ -1,0 +1,18 @@
+:focus-visible{
+    outline:4px solid #ffbf47;
+    outline-offset:3px
+}
+button:active{
+    transform:translateY(1px)
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        scroll-behavior:auto!important;
+        transition:none!important;animation:none!important
+    }
+}
+@media(forced-colors:active){
+    button,.service-card,input{
+        border:2px solid ButtonText
+    }
+}
