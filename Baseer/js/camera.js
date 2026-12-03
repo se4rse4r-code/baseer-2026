@@ -31,6 +31,26 @@ async start(videoId) {
   }
 
 
+
+  
+   // تشغيل الفلاش تلقائياً إذا كان مدعوماً في كاميرا الهاتف
+  try {
+    const videoTrack = stream.getVideoTracks()[0];
+    const capabilities = videoTrack.getCapabilities();
+    if (capabilities.torch) {
+      await videoTrack.applyConstraints({
+        advanced: [{ torch: true }]
+      });
+    }
+  } catch (e) {
+    console.log('الفلاش غير مدعوم على هذا الجهاز');
+  }
+
+
+
+
+
+  
   video.srcObject = stream;
   await video.play();
   this.streams.set(videoId, stream);
