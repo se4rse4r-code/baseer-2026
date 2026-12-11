@@ -598,7 +598,7 @@ document.querySelectorAll('[data-home]').forEach(btn => {
 });
 
 $('helpButton')?.addEventListener('click', () => {
-  notifyUser('اضغط على الزرار الكبير في أعلى الشاشة وقول بصوتك: احسب فلوسي، أو خلصت، أو امسح آخر ورقة، أو دور على فلوسي.');
+  notifyUser('اضغط على الزرار الكبير في منتصف الشاشة وقول بصوتك: احسب فلوسي، أو خلصت، أو امسح آخر ورقة، أو دور على فلوسي.');
 });
 
 $('toggleSpeech')?.addEventListener('click', () => {

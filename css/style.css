@@ -187,12 +187,14 @@ button:disabled {
 }
 
 .app-logo {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  border-radius: 12px;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
   flex-shrink: 0;
+  border: 2px solid #34d399; /* إطار خفيف يبرز الدائرة */
 }
+
 
 .topbar-actions {
   display: flex;
@@ -201,29 +203,42 @@ button:disabled {
 }
 
 /* 2. توسيط وتكبير زرار الصوت */
+/* حاوية زر المايك لتأخذ كامل عرض الحاوية */
 .voice-hero {
-  display: flex;
-  justify-content: center;
-  margin: 10px 0 28px;
+  width: 100%;
+  margin: 16px 0 32px;
 }
 
+/* زر المايك الكبير والمرن */
 #globalVoiceBtn {
-  width: min(100%, 460px);
-  min-height: 150px;
-  padding: 24px 20px;
+  width: 100%; /* يتمدد ويصغر مع الشاشة مثل مربع الترحيب تماماً */
+  min-height: clamp(170px, 24vh, 230px); /* حجم ضخم ومميز ومرن حسب الشاشة */
+  padding: 28px 24px;
   border-radius: 28px;
   background: linear-gradient(135deg, #10b981, #047857);
-  border: 3px solid #34d399;
-  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.4);
+  border: 4px solid #34d399;
+  box-shadow: 0 14px 36px rgba(16, 185, 129, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   text-align: center;
-  font-size: 1.45rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem); /* يكبر الخط على الكمبيوتر ويصغر على الموبايل */
   font-weight: 800;
 }
+
+#globalVoiceBtn .mic-icon {
+  font-size: clamp(3rem, 5vw, 4.2rem); /* أيقونة مايك كبيرة وواضحة جداً */
+  line-height: 1;
+}
+
+#globalVoiceBtn small {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 600;
+  color: #ecfdf5;
+}
+
 
 #globalVoiceBtn .mic-icon {
   font-size: 2.6rem;
