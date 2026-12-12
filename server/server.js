@@ -82,3 +82,14 @@ app.post('/api/infer', upload.single('image'), async (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`Baseer is running at http://localhost:${PORT}`));
+
+
+
+// لو شغال محلياً (Local) يشغل البورت، ولو على Vercel يصدّر الـ app
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
